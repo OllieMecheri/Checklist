@@ -51,3 +51,35 @@ Activity B Checklist
 - Show how your design meets user needs
 - Explain how accessibility is supported
 - Link design decisions back to the client brief
+
+
+
+
+
+
+
+
+
+
+
+
+
+from flask import Flask, render_template, request, escape
+
+app = Flask(__name__)
+
+@app.route('/', methods=['GET', 'POST'])
+def home():
+    message = ""
+    if request.method == 'POST':
+        name = request.form.get('name')
+        if not name:
+            message = "Please enter your name!"
+        else:
+            # Escaping user input for security
+            safe_name = escape(name)
+            message = f"Hello, {safe_name}!"
+    return render_template('index.html', message=message)
+
+if __name__ == '__main__':
+    app.run(debug=True)
